@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  db:
+    build: .
+    container_name: dq_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dataquality
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: student
+    ports:
+      - "5432:5432"
+    volumes:
+      - dq_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U student -d dataquality"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dq_pgdata:
